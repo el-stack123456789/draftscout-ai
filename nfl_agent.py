@@ -2,13 +2,27 @@ from openai import OpenAI
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+import streamlit as st
 
 from nfl_tools import build_tool_context
 
 env_path = Path(__file__).with_name(".env")
 load_dotenv(dotenv_path=env_path)
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key = os.getenv("OPENAI_API_KEY")
+
+try:
+    if "OPENAI_API_KEY" in st.secrets:
+        api_key = st.secrets["OPENAI_API_KEY"]
+except Exception:
+    pass
+
+if not api_key:
+    raise ValueError(
+        "OPENAI_API_KEY is missing. Add it to your local .env file or Streamlit Secrets."
+    )
+
+client = OpenAI(api_key=api_key)
 
 MODEL = "gpt-4o-mini"
 
