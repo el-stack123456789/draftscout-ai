@@ -1,26 +1,24 @@
 from openai import OpenAI
-import os
-from pathlib import Path
-from dotenv import load_dotenv
 import streamlit as st
 
 from nfl_tools import build_tool_context
 
-env_path = Path(__file__).with_name(".env")
-load_dotenv(dotenv_path=env_path)
 
-api_key = os.getenv("OPENAI_API_KEY")
+st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
 
-try:
-    if "OPENAI_API_KEY" in st.secrets:
-        api_key = st.secrets["OPENAI_API_KEY"]
-except Exception:
-    pass
+st.title("AI Chatbot")
+
+st.sidebar.header("API Key Required")
+
+api_key = st.sidebar.text_input(
+    "Enter your OpenAI API key",
+    type="password",
+    help="Your key is used only for this session and is not stored by this app."
+)
 
 if not api_key:
-    raise ValueError(
-        "OPENAI_API_KEY is missing. Add it to your local .env file or Streamlit Secrets."
-    )
+    st.info("Enter your own OpenAI API key in the sidebar to use the chatbot.")
+    st.stop()
 
 client = OpenAI(api_key=api_key)
 
