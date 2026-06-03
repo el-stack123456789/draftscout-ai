@@ -4,9 +4,9 @@ import streamlit as st
 from nfl_tools import build_tool_context
 
 
-st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
+st.set_page_config(page_title="DRAFTSCOUT AI", page_icon="🤖")
 
-st.title("AI Chatbot")
+st.title("DRAFTSCOUT AI")
 
 st.sidebar.header("API Key Required")
 
